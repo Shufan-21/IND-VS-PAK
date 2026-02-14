@@ -129,6 +129,19 @@ text-shadow: 0 2px 6px rgba(0,0,0,.25);
       color:#0a3a25;
       letter-spacing:.2px;
     }
+
+    /* ✅ NEW: Multan Sultans logos in the pill */
+    .pillLogo{
+      height:34px;
+      width:auto;
+      flex:0 0 auto;
+      margin:0 6px;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,.25));
+    }
+    @media (max-width: 520px){
+      .pillLogo{ height:26px; }
+    }
+
     .dot{ width:10px; height:10px; border-radius:50%; background: var(--pk2); box-shadow:0 0 12px rgba(20,197,110,.55); }
 
     .title{
@@ -469,8 +482,13 @@ text-shadow: 0 2px 6px rgba(0,0,0,.25);
 
   <div class="wrap">
     <div class="card">      <div class="scorebar">
-        <div class="pill"><span
- class="dot"></span> MULTAN SULTANS WATCH PARTY INVITATION</div>
+        <!-- ✅ UPDATED: pill with logos on both sides -->
+        <div class="pill">
+          <img src="multan.png" class="pillLogo" alt="Multan Sultans">
+          <span class="dot"></span>
+          MULTAN SULTANS WATCH PARTY INVITATION
+          <img src="multan.png" class="pillLogo" alt="Multan Sultans">
+        </div>
 
         <div class="matchline">
           <div class="team">
@@ -615,7 +633,7 @@ Match Starts At:<br/>
       "Helloooo please 😭",      
       "Last chance 👀",
       "Your loss 😏",
-"Ok ok, NO button is tired now. Just press YES and act grown 😭✅",
+"Ok ok, NO button is tired now. Just press YES and act rown 😭✅",
       
     ];
 
@@ -743,7 +761,7 @@ Match Starts At:<br/>
        ✅ NEW: COUNTDOWN LOGIC
        ========================= */
 
-    // 6:30 PM Pakistan Time = 08:30 UTC (PKT is UTC+5)
+    // 6:30 PM Pakistan Time = 13:30 UTC (PKT is UTC+5)
     // Change the DATE if needed:
     const MATCH_TIME_PK = new Date("2026-02-15T13:30:00Z");
 
