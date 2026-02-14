@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>INDIA vs PAKISTAN — Watch Party</title>
+  <style>
+
+
+  @keyframes cardGlow {
+
+  0%{
+    background: linear-gradient(180deg,
+      #5bb8ff,
+      #2e8cff);   /* DEEP BLUE */
+  }
+
+  50%{
+    background: linear-gradient(180deg,
+      #34d47c,
+      #0b8f4a);   /* STRONG PAKISTAN GREEN */
+  }
+
+  100%{
+    background: linear-gradient(180deg,
+      #5bb8ff,
+      #2e8cff);
+  }
+}
+
+
+    :root{
+      --pk1:#0b8f4a;
+      --pk2:#14c56e;
+
+      --sky1:#dff2ff;
+      --sky2:#cfeaff;
+      --cardBlue1:#e7f6ff;
+      --cardBlue2:#d8efff;
+
+      --text:#052718;
+      --muted:#2d6b50;
+
+      --shadow: 0 16px 40px rgba(0,0,0,.18);
+      --shadow2: 0 12px 24px rgba(0,0,0,.12);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      overflow-x:hidden;
+      background: linear-gradient(135deg, var(--sky1), var(--sky2));
+    }
+
+    /* FULL BRIGHT Pakistan flag background */
+    .flagBG{
+  position: fixed;
+  width: 130vw;      /* makes it larger than screen */
+  height: auto;
+
+  left: 55%;
+  top: 58%;
+
+  transform: translate(-50%, -50%) rotate(-8deg);
+
+  opacity: 1.0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+    /* subtle readability layer (keeps flag bright but makes text readable) */
+    .readLayer{
+      position:fixed;
+      inset:0;
+      z-index:1;
+      pointer-events:none;
+      background: rgba(255,255,255,.20);
+    }
+
+    .wrap{
+      position:relative;
+      z-index:2;
+      width:min(1020px, 102vw);
+      margin: 24px auto 10px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+    }
+
+    /* Main centred card */
+    .card{
+color: white;
+text-shadow: 0 2px 6px rgba(0,0,0,.25);
+
+      width:90%;
+      border-radius:26px;
+      animation: cardGlow 3s ease-in-out infinite;
+      border: 1px solid rgba(5,39,24,.12);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      backdrop-filter: blur(2	px);
+    }
+
+    .inner{
+      padding:18px 16px 16px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+      text-align:center;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(5,39,24,.12);
+      box-shadow: var(--shadow2);
+      font-weight:900;
+      color:#0a3a25;
+      letter-spacing:.2px;
+    }
+    .dot{ width:10px; height:10px; border-radius:50%; background: var(--pk2); box-shadow:0 0 12px rgba(20,197,110,.55); }
+
+    .title{
+      margin: 0;
+      font-weight: 1000;
+      letter-spacing: -0.7px;
+      line-height: 1.05;
+      font-size: clamp(28px, 4.1vw, 54px);
+    }
+
+    .sub{
+      margin: 0;
+      max-width: 58ch;
+      color: rgba(5,39,24,.82);
+      font-weight: 850;
+      line-height: 1.45;
+      font-size: 16px;
+    }
+    .sub b{ color: rgba(5,39,24,.95); }
+
+    /* Top animation bar (like a match widget) */
+    .scorebar{
+      width:100%;
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid rgba(5,39,24,.10);
+      background:
+        radial-gradient(650px 260px at 20% 0%, rgba(20,197,110,.14), transparent 60%),
+        radial-gradient(650px 260px at 80% 0%, rgba(58,160,255,.14), transparent 60%),
+        rgba(255,255,255,.48);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+    }
+
+    .matchline{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      font-weight: 1000;
+      letter-spacing: .2px;
+      color:#062f1d;
+    }
+    .team{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:18px;
+      border:1px solid rgba(5,39,24,.12);
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 10px 20px rgba(0,0,0,.10);
+      font-size: 16px;
+    }
+    .flagIcon{
+      width:28px;
+      height:18px;
+      border-radius:4px;
+      overflow:hidden;
+      box-shadow: 0 6px 14px rgba(0,0,0,.12);
+      border:1px solid rgba(0,0,0,.08);
+      flex: 0 0 auto;
+    }
+    .vs{
+      font-size: 18px;
+      padding: 6px 12px;
+      border-radius:999px;
+      border:1px dashed rgba(5,39,24,.22);
+      background: rgba(255,255,255,.60);
+    }
+
+    /* Animation panel */
+    .animWrap{
+      width:min(820px, 100%);
+      border-radius: 18px;
+      border:1px solid rgba(5,39,24,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.62));
+      box-shadow: 0 10px 22px rgba(0,0,0,.10);
+      padding: 10px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* GREEN blinking ticker bar */
+    .ticker{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(20,197,110,.95), rgba(11,143,74,.88));
+      color:white;
+      font-weight:1000;
+      letter-spacing:.35px;
+      border:1px solid rgba(5,39,24,.14);
+      box-shadow: 0 10px 20px rgba(0,0,0,.14);
+      user-select:none;
+    }
+    .ticker span{
+      animation: blink 1.0s ease-in-out infinite;
+    }
+    @keyframes blink{
+      0%,100%{ opacity:1; }
+      50%{ opacity:.35; }
+    }
+
+    /* Cricket mini-animation (kept same) */
+    .field{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+    .ball{
+      transform-origin: center;
+      animation: bowl 2.4s ease-in-out infinite;
+    }
+    @keyframes bowl{
+      0%{ transform: translateX(-260px) translateY(0px) scale(1); opacity:0; }
+      10%{ opacity:1; }
+      55%{ transform: translateX(10px) translateY(-10px) scale(1); opacity:1; }
+      62%{ transform: translateX(70px) translateY(-6px) scale(1); opacity:1; }
+      66%{ transform: translateX(92px) translateY(-2px) scale(1); opacity:1; }
+      70%{ transform: translateX(110px) translateY(0px) scale(1); opacity:1; }
+      74%{ transform: translateX(118px) translateY(2px) scale(1); opacity:0; }
+      100%{ opacity:0; }
+    }
+
+    .bails{
+      animation: wicket 2.4s ease-in-out infinite;
+      transform-origin: 76% 62%;
+    }
+    @keyframes wicket{
+      0%,62%{ transform: translateY(0px) rotate(0deg); opacity:1; }
+      70%{ transform: translateY(-10px) rotate(18deg); opacity:1; }
+      78%{ transform: translateY(-16px) rotate(35deg); opacity:.85; }
+      100%{ transform: translateY(-20px) rotate(50deg); opacity:0; }
+    }
+
+    .spark{
+      animation: spark 2.4s ease-in-out infinite;
+      opacity:0;
+    }
+    @keyframes spark{
+      0%,62%{ opacity:0; transform: scale(.6); }
+      70%{ opacity:1; transform: scale(1); }
+      78%{ opacity:0; transform: scale(1.2); }
+      100%{ opacity:0; }
+    }
+
+    /* Fun line */
+    .fun{
+      width:min(760px, 100%);
+      margin-top: 4px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      border: 1px dashed rgba(5,39,24,.22);
+      background: rgba(255,255,255,.70);
+      box-shadow: 0 10px 18px rgba(0,0,0,.10);
+      font-weight: 900;
+      color: rgba(5,39,24,.86);
+      line-height: 1.45;
+      font-size: 15px;
+    }
+
+    /* Buttons OUTSIDE the card and CENTERED */
+    .buttonsArea{
+      width:min(980px, 92vw);
+      display:flex;
+      gap:14px;
+      justify-content:center;  /* centered */
+      align-items:stretch;
+      position:relative;
+      z-index:3;
+      margin: 0 auto 18px;
+      padding-bottom: 10px;
+    }
+
+    .btn{
+      width: min(430px, 42vw);
+      min-width: 150px;
+      border:none;
+      border-radius: 22px;
+      font-weight: 1000;
+      font-size: clamp(16px, 2.2vw, 20px);
+      padding: 18px 18px;
+      cursor:pointer;
+      box-shadow: var(--shadow2);
+      transition: transform .08s ease, filter .15s ease;
+      user-select:none;
+      letter-spacing: .2px;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+
+    .yes{
+      background: linear-gradient(135deg, rgba(20,197,110,.96), rgba(11,143,74,.82));
+      color:#052615;
+    }
+    .yes:hover{ filter: brightness(1.03); }
+
+    .no{
+      background: linear-gradient(135deg, rgba(68,164,255,.90), rgba(11,99,214,.72));
+      color:#03122a;
+    }
+    .no:hover{ filter: brightness(1.03); }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,.94);
+      border:1px solid rgba(5,39,24,.12);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 16px;
+      box-shadow: 0 14px 30px rgba(0,0,0,.16);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .18s ease, transform .18s ease;
+      font-weight: 1000;
+      z-index: 50;
+      max-width: min(700px, 92vw);
+      text-align:center;
+    }
+    .toast.show{ opacity:1; transform: translateX(-50%) translateY(-2px); }
+
+    /* Confetti */
+    .confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:40;
+    }
+    .confetti span{
+      position:absolute;
+      top:-10px;
+      width:10px;height:14px;
+      border-radius:3px;
+      opacity:.95;
+      animation: fall linear forwards;
+      transform: rotate(0deg);
+    }
+    @keyframes fall{
+      to{ transform: translateY(110vh) rotate(540deg); opacity:1; }
+    }
+
+    /* Mobile stacking for buttons */
+    @media (max-width: 520px){
+      .buttonsArea{ flex-direction:column; }
+      .btn{ width: 100%; }
+      .wrap{ margin-top: 18px; }
+    }
+
+    /* =========================
+       ✅ NEW: TOP-LEFT COUNTDOWN BOX
+       ========================= */
+    #matchCountdown{
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 999;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 10px 25px rgba(0,0,0,.30);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-weight: 900;
+      text-align: center;
+      min-width: 165px;
+    }
+
+    #matchCountdown .label{
+      font-size: 12px;
+      letter-spacing: .35px;
+      opacity: .95;
+    }
+
+    #countdownTimer{
+      display:block;
+      font-size: 20px;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    #matchCountdown .tz{
+      font-size: 11px;
+      opacity: .85;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 520px){
+      #matchCountdown{
+        top: 10px;
+        left: 10px;
+        min-width: 150px;
+        padding: 9px 10px;
+      }
+      #countdownTimer{ font-size: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ NEW: COUNTDOWN BOX (top-left) -->
+  <div id="matchCountdown">
+    <div class="label">🏏 Match starts in:</div>
+    <span id="countdownTimer">Loading…</span>
+    <div class="tz">(6:30 PM Pakistan Time)</div>
+  </div>
+
+  <!-- FULL Pakistan flag background -->
+  <svg class="flagBG" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="gFlag" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0b8f4a"/>
+        <stop offset="1" stop-color="#14c56e"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="800" fill="url(#gFlag)"/>
+    <rect width="220" height="800" fill="#ffffff"/>
+
+    <g transform="translate(740,390) rotate(-8)" opacity="1">
+      <circle r="170" fill="#ffffff"/>
+      <circle cx="55" r="150" fill="url(#gFlag)"/>
+      <polygon points="0,-75 18,-25 70,-25 28,5 44,55 0,25 -44,55 -28,5 -70,-25 -18,-25"
+               fill="#ffffff" transform="translate(170,-110) rotate(18) scale(1.2)"/>
+    </g>
+  </svg>
+  <div class="readLayer"></div>
+
+  <div class="wrap">
+    <div class="card">      <div class="scorebar">
+        <div class="pill"><span
+ class="dot"></span> MULTAN SULTANS WATCH PARTY INVITATION</div>
+
+        <div class="matchline">
+          <div class="team">
+            INDIA
+            <!-- India flag SVG -->
+            <svg class="flagIcon" viewBox="0 0 28 18" aria-hidden="true">
+              <rect width="28" height="6" y="0" fill="#FF9933"/>
+              <rect width="28" height="6" y="6" fill="#FFFFFF"/>
+              <rect width="28" height="6" y="12" fill="#138808"/>
+              <!-- Chakra -->
+              <circle cx="14" cy="9" r="2.8" fill="none" stroke="#000080" stroke-width="0.8"/>
+              <circle cx="14" cy="9" r="0.5" fill="#000080"/>
+              <g stroke="#000080" stroke-width="0.35">
+                <line x1="14" y1="9" x2="14" y2="6.2"/>
+                <line x1="14" y1="9" x2="16.3" y2="6.9"/>
+                <line x1="14" y1="9" x2="16.8" y2="9"/>
+                <line x1="14" y1="9" x2="16.3" y2="11.1"/>
+                <line x1="14" y1="9" x2="14" y2="11.8"/>
+                <line x1="14" y1="9" x2="11.7" y2="11.1"/>
+                <line x1="14" y1="9" x2="11.2" y2="9"/>
+                <line x1="14" y1="9" x2="11.7" y2="6.9"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="vs">VS</div>
+
+          <div class="team">
+            PAKISTAN
+            <!-- Pakistan flag SVG -->
+            <svg class="flagIcon" viewBox="0 0 28 18" aria-hidden="true">
+              <rect width="28" height="18" fill="#0b8f4a"/>
+              <rect width="6.5" height="18" fill="#ffffff"/>
+              <!-- Crescent + star -->
+              <circle cx="18.5" cy="9" r="5.2" fill="#ffffff"/>
+              <circle cx="20.2" cy="9" r="4.6" fill="#0b8f4a"/>
+              <polygon points="22.6,5.2 23.4,7.2 25.6,7.2 23.8,8.4 24.4,10.5 22.6,9.2 20.8,10.5 21.4,8.4 19.6,7.2 21.8,7.2"
+                       fill="#ffffff"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="animWrap">
+          <!-- GREEN blinking ticker text -->
+          <div class="ticker"><span id="tickerText">Shaheen Shah strikes!</span></div>
+
+          <!-- Simple game-like animation (unchanged) -->
+          <svg class="field" viewBox="0 0 900 220" role="img" aria-label="Cricket animation">
+            <!-- pitch -->
+            <rect x="0" y="0" width="900" height="220" rx="16" fill="rgba(255,255,255,.0)"/>
+            <rect x="60" y="92" width="780" height="68" rx="18" fill="rgba(20,197,110,.10)" />
+            <rect x="180" y="102" width="540" height="48" rx="14" fill="rgba(255,255,255,.55)" />
+            <rect x="200" y="108" width="500" height="36" rx="12" fill="rgba(255,255,255,.65)" />
+
+            <!-- Bowler (green) -->
+            <g transform="translate(170,92)">
+              <circle cx="0" cy="20" r="14" fill="rgba(255,255,255,.85)"/>
+              <rect x="-14" y="36" width="28" height="46" rx="12" fill="rgba(20,197,110,.85)"/>
+              <rect x="-26" y="44" width="16" height="10" rx="5" fill="rgba(5,39,24,.14)"/>
+              <rect x="10" y="44" width="16" height="10" rx="5" fill="rgba(5,39,24,.14)"/>
+              <rect x="-12" y="82" width="10" height="30" rx="5" fill="rgba(5,39,24,.16)"/>
+              <rect x="2" y="82" width="10" height="30" rx="5" fill="rgba(5,39,24,.16)"/>
+            </g>
+
+            <!-- Batter (blue) -->
+            <g transform="translate(720,88)">
+              <circle cx="0" cy="24" r="14" fill="rgba(255,255,255,.85)"/>
+              <rect x="-14" y="40" width="28" height="46" rx="12" fill="rgba(58,160,255,.85)"/>
+              <rect x="-12" y="86" width="10" height="30" rx="5" fill="rgba(5,39,24,.14)"/>
+              <rect x="2" y="86" width="10" height="30" rx="5" fill="rgba(5,39,24,.14)"/>
+              <!-- bat -->
+              <rect x="22" y="58" width="10" height="78" rx="5" fill="rgba(5,39,24,.28)"/>
+              <rect x="18" y="52" width="18" height="18" rx="8" fill="rgba(255,255,255,.50)"/>
+            </g>
+
+            <!-- Stumps -->
+            <g transform="translate(790,108)">
+              <rect x="0" y="0" width="8" height="58" rx="3" fill="rgba(5,39,24,.28)"/>
+              <rect x="14" y="0" width="8" height="58" rx="3" fill="rgba(5,39,24,.28)"/>
+              <rect x="28" y="0" width="8" height="58" rx="3" fill="rgba(5,39,24,.28)"/>
+              <g class="bails">
+                <rect x="0" y="-6" width="36" height="6" rx="3" fill="rgba(255,255,255,.70)"/>
+              </g>
+            </g>
+
+            <!-- Ball -->
+            <g class="ball" transform="translate(0,0)">
+              <circle cx="510" cy="128" r="8" fill="rgba(255,255,255,.85)"/>
+              <path d="M506 122c5 5 7 10 8 16" stroke="rgba(0,0,0,.10)" stroke-width="2" fill="none"/>
+            </g>
+
+            <!-- Spark near wicket -->
+            <g class="spark" transform="translate(800,110)">
+              <path d="M0 20 l10 -10 l-5 14 l12 -6 l-10 12 l14 -4 l-14 10 l6 -14 z"
+                    fill="rgba(20,197,110,.55)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="inner">
+        <h1 class="title">INDIA   vs     PAKISTAN</h1>
+
+        <p class="sub">
+Match Starts At:<br/>
+🇬🇧 1:30 PM (UK) | 🇵🇰 6:30 PM (Pakistan)<br/>
+          Grab your <b>Noodles</b>, <b>KFC</b>, and a Cup of <b>Fantastic TEA
+</b> ☕<br/>
+
+          Screenshots & Stories are <b>Compulsory</b> 📸
+        </p>
+
+        <div class="fun" id="funLine">
+          If Pakistan wins: Chaos in the group. If not: We Never Watched The Match 😭
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buttons OUTSIDE the main card and CENTERED -->
+  <div class="buttonsArea" id="buttonsArea">
+    <button class="btn yes" id="yesBtn">YES ✅ I’M IN</button>
+    <button class="btn no" id="noBtn">NO 🙃</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    // PASTE YOUR GOOGLE MEET LINK HERE:
+    const MEET_LINK = "https://calendar.app.google/QqZNAwuEFDHTu3P9A";
+
+    const toast = document.getElementById("toast");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+
+    // Requested NO-button messages (exact sequence)
+    const noMessages = [
+      
+      "Aray Pakistan India ka match hai 😅",
+      "Acha na yaar 😤",
+      "Helloooo please 😭",      
+      "Last chance 👀",
+      "Your loss 😏",
+"Ok ok, NO button is tired now. Just press YES and act grown 😭✅",
+      
+    ];
+
+    let attempts = 0;
+    let noEscaping = false;
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(()=> toast.classList.remove("show"), 1400);
+    }
+
+    function rand(min, max){ return Math.floor(Math.random()*(max-min+1))+min; }
+
+    function setNoFixedMode(){
+      if(noEscaping) return;
+      noEscaping = true;
+      noBtn.style.position = "fixed";
+      noBtn.style.zIndex = "30";
+    }
+
+    function moveNo(){
+      setNoFixedMode();
+      attempts++;
+
+      // Shrink NO but keep visible
+      const shrink = Math.max(0.55, 1 - attempts * 0.10);
+      noBtn.style.transform = `scale(${shrink})`;
+
+      // Move anywhere on the viewport (but keep fully on-screen)
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const w = noBtn.getBoundingClientRect().width;
+      const h = noBtn.getBoundingClientRect().height;
+
+      const margin = 10;
+      const x = rand(margin, Math.max(margin, Math.floor(vw - w - margin)));
+      const y = rand(margin, Math.max(margin, Math.floor(vh - h - margin)));
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.right = "auto";
+      noBtn.style.bottom = "auto";
+
+      // Make YES a bit bigger each attempt
+      const grow = 1 + Math.min(attempts * 0.06, 0.35);
+      yesBtn.style.transform = `scale(${grow})`;
+
+      showToast(noMessages[Math.min(attempts-1, noMessages.length-1)]);
+    }
+
+    // Prevent NO from being clickable
+    noBtn.addEventListener("click", (e) => { e.preventDefault(); moveNo(); });
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNo(); }, {passive:false});
+
+    async function copyToClipboard(text){
+      try{ await navigator.clipboard.writeText(text); return true; }
+      catch{ return false; }
+    }
+
+    function fireConfetti(){
+      const confetti = document.getElementById("confetti");
+      confetti.innerHTML = "";
+      const colors = ["#14c56e","#0b8f4a","#ffffff","#49a6ff","#0b63d6"];
+      const count = 120;
+
+      for(let i=0;i<count;i++){
+        const p = document.createElement("span");
+        p.style.left = (Math.random()*100) + "vw";
+        const dur = 2.2 + Math.random()*2.6;
+        const delay = Math.random()*0.20;
+        const size = 6 + Math.random()*10;
+        p.style.width = size + "px";
+        p.style.height = (size*1.25) + "px";
+        p.style.background = colors[Math.floor(Math.random()*colors.length)];
+        p.style.animationDuration = dur + "s";
+        p.style.animationDelay = delay + "s";
+        confetti.appendChild(p);
+      }
+      setTimeout(()=> confetti.innerHTML = "", 5200);
+    }
+
+    yesBtn.addEventListener("click", async () => {
+      if(!MEET_LINK.startsWith("http")){
+        showToast("Meet link missing 😅 (paste it in the file first)");
+        return;
+      }
+      fireConfetti();
+      showToast("Locked in ✅ Opening Google Meet…");
+
+      const opened = window.open(MEET_LINK, "_blank");
+      if(!opened){
+        const ok = await copyToClipboard(MEET_LINK);
+        showToast(ok ? "Meet link copied 📋" : "Couldn’t copy link — open it manually");
+      }
+    });
+
+    // Ticker blinking text rotation
+    const tickerText = document.getElementById("tickerText");
+    const tickerLines = ["Shaheen Shah strikes!", "Babar Azam drives!", "Saim Ayub Classic No Look Shot!", "Usman Tariq Pauses The Indian Bat!"];
+    let t = 0;
+    setInterval(() => {
+      t = (t + 1) % tickerLines.length;
+      tickerText.textContent = tickerLines[t];
+    }, 1600);
+
+    // Keep NO inside screen on resize
+    window.addEventListener("resize", () => {
+      if(noEscaping){
+        const rect = noBtn.getBoundingClientRect();
+        const margin = 10;
+        let x = rect.left, y = rect.top;
+        if(rect.right > window.innerWidth - margin) x = window.innerWidth - rect.width - margin;
+        if(rect.bottom > window.innerHeight - margin) y = window.innerHeight - rect.height - margin;
+        if(x < margin) x = margin;
+        if(y < margin) y = margin;
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+    });
+
+    /* =========================
+       ✅ NEW: COUNTDOWN LOGIC
+       ========================= */
+
+    // 6:30 PM Pakistan Time = 08:30 UTC (PKT is UTC+5)
+    // Change the DATE if needed:
+    const MATCH_TIME_PK = new Date("2026-02-15T13:30:00Z");
+
+    const countdownTimerEl = document.getElementById("countdownTimer");
+
+    function pad(n){ return String(n).padStart(2,"0"); }
+
+    function updateMatchCountdown(){
+      const now = new Date();
+      const diff = MATCH_TIME_PK - now;
+
+      if(diff <= 0){
+        countdownTimerEl.textContent = "LIVE NOW ✅";
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      countdownTimerEl.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+    }
+
+    updateMatchCountdown();
+    setInterval(updateMatchCountdown, 1000);
+
+  </script>
+</body>
+</html>
